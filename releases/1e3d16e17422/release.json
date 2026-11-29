@@ -1,0 +1,95 @@
+{
+ "companyCount": 1997,
+ "files": {
+  "industry-snapshots.json": {
+   "bytes": 463616,
+   "path": "releases/1e3d16e17422/industry-snapshots.json",
+   "sha256": "19f9fd323e4ebda540f03febb4abacf7dace923bd14f8dcdb828440f0bc1f8f1"
+  },
+  "market-snapshot.json": {
+   "bytes": 3718476,
+   "path": "releases/1e3d16e17422/market-snapshot.json",
+   "sha256": "e4a5a33f7b67996184c825b18b2530f42fd7b609a41dccc434dd0bbced0581ee"
+  }
+ },
+ "financialAsOf": {
+  "epsPeriod": "2026Q3",
+  "eps_basis": "CUMULATIVE_YTD",
+  "monthlyRevenuePeriod": "2026-10"
+ },
+ "freshnessAtPublish": {
+  "calendarNote": "weekends only; exchange holidays are not modelled (conservative: a holiday counts as a missed trading day)",
+  "expectedLatestTradeDate": "2026-11-27",
+  "marketAgeTradingDays": 0,
+  "missedWeeklyUpdates": 0,
+  "status": "FRESH"
+ },
+ "gate": {
+  "checks": [
+   {
+    "detail": "schemaVersion ['1.4.0'], supported 1.x",
+    "name": "schema",
+    "ok": true
+   },
+   {
+    "detail": "coverage and statistics consistent",
+    "name": "coverage",
+    "ok": true
+   },
+   {
+    "detail": "outlier policy, fences and percentile definition present; official P/E basis OFFICIAL_TTM",
+    "name": "methodology",
+    "ok": true
+   },
+   {
+    "detail": "marketAsOf={'TWSE': '2026-11-27', 'TPEX': '2026-11-27'}",
+    "name": "market-date-present",
+    "ok": true
+   },
+   {
+    "detail": "both markets are on the same trade date",
+    "name": "market-date-same",
+    "ok": true
+   },
+   {
+    "detail": "not older than latest {'TPEX': '2026-11-20', 'TWSE': '2026-11-20'}",
+    "name": "not-older-than-latest",
+    "ok": true
+   },
+   {
+    "detail": "newer than the published {'TPEX': '2026-11-20', 'TWSE': '2026-11-20'}",
+    "name": "market-date-advances",
+    "ok": true
+   },
+   {
+    "detail": "candidate would be FRESH (market age 0 trading days, informational)",
+    "name": "freshness-determinable",
+    "ok": true
+   }
+  ],
+  "exceptions": [],
+  "passed": true
+ },
+ "generatedAt": "2026-11-29T17:53:33+08:00",
+ "lastSuccessfulPublication": "2026-11-29T17:53:33+08:00",
+ "marketAsOf": {
+  "TPEX": "2026-11-27",
+  "TWSE": "2026-11-27"
+ },
+ "nextScheduledPublication": "2026-12-06T10:00:00+08:00",
+ "publishedAt": "2026-11-29T17:53:33+08:00",
+ "release": "1e3d16e17422",
+ "retryTimes": [
+  "10:00",
+  "14:00",
+  "20:00"
+ ],
+ "runDate": "2026-11-29",
+ "scheduledTime": "10:00",
+ "scheduledWeekday": "SUNDAY",
+ "schemaVersion": "1.4.0",
+ "sourceFetchedAt": "2026-11-29T17:54:39+08:00",
+ "sourceHash": "1e3d16e174227854bacba6fdb12ff55514c96bc32be636e1117c163c85d2f57b",
+ "timezone": "Asia/Taipei",
+ "updatePolicy": "WEEKLY"
+}
