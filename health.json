@@ -41,34 +41,14 @@
   "trigger": "schedule"
  },
  "latestOutcome": {
-  "publishReasonCode": "NEW_RELEASE",
-  "publishStatus": "PUBLISHED",
-  "runId": "20261129T175333",
-  "startedAt": "2026-11-29T17:53:33+08:00",
-  "status": "SUCCESS"
+  "publishReasonCode": "ALREADY_PUBLISHED",
+  "publishStatus": "NO_UPDATE",
+  "runId": "20261129T230207",
+  "startedAt": "2026-11-29T23:02:07+08:00",
+  "status": "NOOP"
  },
  "retained": 30,
  "runs": [
-  {
-   "daily": null,
-   "expectedLatestTradeDate": null,
-   "failureReason": "freshness-determinable: UNKNOWN: ['TWSE', 'TPEX']",
-   "finishedAt": "2026-11-21T11:21:37+08:00",
-   "marketDates": {
-    "TPEX": "2026-11-20",
-    "TWSE": "2026-11-20"
-   },
-   "publication": "REFUSED",
-   "publishReasonCode": "GATE_REFUSED",
-   "publishStatus": "FAILED",
-   "release": null,
-   "requests": 4,
-   "runId": "20261121T112124",
-   "scheduledSlot": null,
-   "startedAt": "2026-11-21T11:21:24+08:00",
-   "status": "FAILED_VALIDATION",
-   "trigger": "schedule"
-  },
   {
    "daily": null,
    "expectedLatestTradeDate": null,
@@ -648,10 +628,30 @@
    "startedAt": "2026-11-29T17:53:33+08:00",
    "status": "SUCCESS",
    "trigger": "schedule"
+  },
+  {
+   "daily": null,
+   "expectedLatestTradeDate": "2026-11-27",
+   "failureReason": null,
+   "finishedAt": "2026-11-29T23:02:07+08:00",
+   "marketDates": {
+    "TPEX": "2026-11-27",
+    "TWSE": "2026-11-27"
+   },
+   "publication": "WEEK_ALREADY_PUBLISHED",
+   "publishReasonCode": "ALREADY_PUBLISHED",
+   "publishStatus": "NO_UPDATE",
+   "release": "1e3d16e17422",
+   "requests": 0,
+   "runId": "20261129T230207",
+   "scheduledSlot": "2026-11-29T10:00:00+08:00",
+   "startedAt": "2026-11-29T23:02:07+08:00",
+   "status": "NOOP",
+   "trigger": "schedule"
   }
  ],
  "schemaVersion": 2,
- "updatedAt": "2026-11-29T17:54:40+08:00",
+ "updatedAt": "2026-11-29T23:02:07+08:00",
  "weekly": {
   "freshnessWhenWritten": "FRESH",
   "lastFailureReason": null,
@@ -659,20 +659,20 @@
    "daily": null,
    "expectedLatestTradeDate": "2026-11-27",
    "failureReason": null,
-   "finishedAt": "2026-11-29T17:54:40+08:00",
+   "finishedAt": "2026-11-29T23:02:07+08:00",
    "marketDates": {
     "TPEX": "2026-11-27",
     "TWSE": "2026-11-27"
    },
-   "publication": "PUBLISHED",
-   "publishReasonCode": "NEW_RELEASE",
-   "publishStatus": "PUBLISHED",
+   "publication": "WEEK_ALREADY_PUBLISHED",
+   "publishReasonCode": "ALREADY_PUBLISHED",
+   "publishStatus": "NO_UPDATE",
    "release": "1e3d16e17422",
-   "requests": 20,
-   "runId": "20261129T175333",
+   "requests": 0,
+   "runId": "20261129T230207",
    "scheduledSlot": "2026-11-29T10:00:00+08:00",
-   "startedAt": "2026-11-29T17:53:33+08:00",
-   "status": "SUCCESS",
+   "startedAt": "2026-11-29T23:02:07+08:00",
+   "status": "NOOP",
    "trigger": "schedule"
   },
   "lastSuccessfulPublication": "2026-11-29T17:53:33+08:00",
