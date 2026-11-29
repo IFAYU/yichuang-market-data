@@ -1,15 +1,15 @@
 {
- "companyCount": 1996,
+ "companyCount": 1997,
  "files": {
   "industry-snapshots.json": {
-   "bytes": 463149,
-   "path": "releases/180506f52b4f/industry-snapshots.json",
-   "sha256": "438e906e37286651e5b2517ee63ad38179008966ac215a0cf08f5c6c78bce9fd"
+   "bytes": 463616,
+   "path": "releases/1e3d16e17422/industry-snapshots.json",
+   "sha256": "19f9fd323e4ebda540f03febb4abacf7dace923bd14f8dcdb828440f0bc1f8f1"
   },
   "market-snapshot.json": {
-   "bytes": 3715016,
-   "path": "releases/180506f52b4f/market-snapshot.json",
-   "sha256": "8807a2a8af700e2921ae2d9d60e662806fbb7a76c4e0516fffb36500a368a775"
+   "bytes": 3718476,
+   "path": "releases/1e3d16e17422/market-snapshot.json",
+   "sha256": "e4a5a33f7b67996184c825b18b2530f42fd7b609a41dccc434dd0bbced0581ee"
   }
  },
  "financialAsOf": {
@@ -19,7 +19,7 @@
  },
  "freshnessAtPublish": {
   "calendarNote": "weekends only; exchange holidays are not modelled (conservative: a holiday counts as a missed trading day)",
-  "expectedLatestTradeDate": "2026-11-20",
+  "expectedLatestTradeDate": "2026-11-27",
   "marketAgeTradingDays": 0,
   "missedWeeklyUpdates": 0,
   "status": "FRESH"
@@ -42,7 +42,7 @@
     "ok": true
    },
    {
-    "detail": "marketAsOf={'TWSE': '2026-11-20', 'TPEX': '2026-11-20'}",
+    "detail": "marketAsOf={'TWSE': '2026-11-27', 'TPEX': '2026-11-27'}",
     "name": "market-date-present",
     "ok": true
    },
@@ -52,12 +52,12 @@
     "ok": true
    },
    {
-    "detail": "not older than latest {'TPEX': '2026-11-13', 'TWSE': '2026-11-13'}",
+    "detail": "not older than latest {'TPEX': '2026-11-20', 'TWSE': '2026-11-20'}",
     "name": "not-older-than-latest",
     "ok": true
    },
    {
-    "detail": "newer than the published {'TPEX': '2026-11-13', 'TWSE': '2026-11-13'}",
+    "detail": "newer than the published {'TPEX': '2026-11-20', 'TWSE': '2026-11-20'}",
     "name": "market-date-advances",
     "ok": true
    },
@@ -70,26 +70,26 @@
   "exceptions": [],
   "passed": true
  },
- "generatedAt": "2026-11-22T17:25:03+08:00",
- "lastSuccessfulPublication": "2026-11-22T17:25:03+08:00",
+ "generatedAt": "2026-11-29T17:53:33+08:00",
+ "lastSuccessfulPublication": "2026-11-29T17:53:33+08:00",
  "marketAsOf": {
-  "TPEX": "2026-11-20",
-  "TWSE": "2026-11-20"
+  "TPEX": "2026-11-27",
+  "TWSE": "2026-11-27"
  },
- "nextScheduledPublication": "2026-11-29T10:00:00+08:00",
- "publishedAt": "2026-11-22T17:25:03+08:00",
- "release": "180506f52b4f",
+ "nextScheduledPublication": "2026-12-06T10:00:00+08:00",
+ "publishedAt": "2026-11-29T17:53:33+08:00",
+ "release": "1e3d16e17422",
  "retryTimes": [
   "10:00",
   "14:00",
   "20:00"
  ],
- "runDate": "2026-11-22",
+ "runDate": "2026-11-29",
  "scheduledTime": "10:00",
  "scheduledWeekday": "SUNDAY",
  "schemaVersion": "1.4.0",
- "sourceFetchedAt": "2026-11-22T17:26:07+08:00",
- "sourceHash": "180506f52b4f87ede7828e3f69517f1b08fb2a4718cc7f336ee6e512c47dcebe",
+ "sourceFetchedAt": "2026-11-29T17:54:39+08:00",
+ "sourceHash": "1e3d16e174227854bacba6fdb12ff55514c96bc32be636e1117c163c85d2f57b",
  "timezone": "Asia/Taipei",
  "updatePolicy": "WEEKLY"
 }
