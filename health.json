@@ -1,5 +1,5 @@
 {
- "consecutiveFailures": 9,
+ "consecutiveFailures": 10,
  "daily": {
   "attempts": {
    "TPEX": [
@@ -28,8 +28,8 @@
    }
   },
   "lastDecision": {
-   "attemptType": "RETRY_2_FINAL",
-   "businessTimeTaipei": "2026-12-03T23:46:46+08:00",
+   "attemptType": "MORNING_TWSE",
+   "businessTimeTaipei": "2026-12-04T00:22:40+08:00",
    "companyCount": null,
    "decision": "FAILED_VALIDATION",
    "lastKnownGoodPreserved": true,
@@ -99,8 +99,8 @@
  },
  "lastFailure": {
   "daily": {
-   "attemptType": "RETRY_2_FINAL",
-   "businessTimeTaipei": "2026-12-03T23:46:46+08:00",
+   "attemptType": "MORNING_TWSE",
+   "businessTimeTaipei": "2026-12-04T00:22:40+08:00",
    "companyCount": null,
    "decision": "FAILED_VALIDATION",
    "lastKnownGoodPreserved": true,
@@ -162,7 +162,7 @@
   },
   "expectedLatestTradeDate": null,
   "failureReason": "freshness-determinable: UNKNOWN: ['TWSE', 'TPEX']",
-  "finishedAt": "2026-12-03T23:47:07+08:00",
+  "finishedAt": "2026-12-04T00:22:57+08:00",
   "marketDates": {
    "TPEX": "2026-12-03",
    "TWSE": "2026-12-02"
@@ -172,9 +172,9 @@
   "publishStatus": "FAILED",
   "release": null,
   "requests": 4,
-  "runId": "20261203T234646",
+  "runId": "20261204T002240",
   "scheduledSlot": null,
-  "startedAt": "2026-12-03T23:46:46+08:00",
+  "startedAt": "2026-12-04T00:22:40+08:00",
   "status": "FAILED_VALIDATION",
   "trigger": "schedule"
  },
@@ -201,32 +201,12 @@
  "latestOutcome": {
   "publishReasonCode": "GATE_REFUSED",
   "publishStatus": "FAILED",
-  "runId": "20261203T234646",
-  "startedAt": "2026-12-03T23:46:46+08:00",
+  "runId": "20261204T002240",
+  "startedAt": "2026-12-04T00:22:40+08:00",
   "status": "FAILED_VALIDATION"
  },
  "retained": 30,
  "runs": [
-  {
-   "daily": null,
-   "expectedLatestTradeDate": null,
-   "failureReason": "freshness-determinable: UNKNOWN: ['TWSE', 'TPEX']",
-   "finishedAt": "2026-11-25T07:26:05+08:00",
-   "marketDates": {
-    "TPEX": "2026-11-24",
-    "TWSE": "2026-11-24"
-   },
-   "publication": "REFUSED",
-   "publishReasonCode": "GATE_REFUSED",
-   "publishStatus": "FAILED",
-   "release": null,
-   "requests": 4,
-   "runId": "20261125T072550",
-   "scheduledSlot": null,
-   "startedAt": "2026-11-25T07:25:50+08:00",
-   "status": "FAILED_VALIDATION",
-   "trigger": "schedule"
-  },
   {
    "daily": null,
    "expectedLatestTradeDate": null,
@@ -788,9 +768,29 @@
    "trigger": "schedule"
   },
   {
+   "daily": null,
+   "expectedLatestTradeDate": null,
+   "failureReason": "freshness-determinable: UNKNOWN: ['TWSE', 'TPEX']",
+   "finishedAt": "2026-12-03T23:47:07+08:00",
+   "marketDates": {
+    "TPEX": "2026-12-03",
+    "TWSE": "2026-12-02"
+   },
+   "publication": "REFUSED",
+   "publishReasonCode": "GATE_REFUSED",
+   "publishStatus": "FAILED",
+   "release": null,
+   "requests": 4,
+   "runId": "20261203T234646",
+   "scheduledSlot": null,
+   "startedAt": "2026-12-03T23:46:46+08:00",
+   "status": "FAILED_VALIDATION",
+   "trigger": "schedule"
+  },
+  {
    "daily": {
-    "attemptType": "RETRY_2_FINAL",
-    "businessTimeTaipei": "2026-12-03T23:46:46+08:00",
+    "attemptType": "MORNING_TWSE",
+    "businessTimeTaipei": "2026-12-04T00:22:40+08:00",
     "companyCount": null,
     "decision": "FAILED_VALIDATION",
     "lastKnownGoodPreserved": true,
@@ -852,7 +852,7 @@
    },
    "expectedLatestTradeDate": null,
    "failureReason": "freshness-determinable: UNKNOWN: ['TWSE', 'TPEX']",
-   "finishedAt": "2026-12-03T23:47:07+08:00",
+   "finishedAt": "2026-12-04T00:22:57+08:00",
    "marketDates": {
     "TPEX": "2026-12-03",
     "TWSE": "2026-12-02"
@@ -862,14 +862,14 @@
    "publishStatus": "FAILED",
    "release": null,
    "requests": 4,
-   "runId": "20261203T234646",
+   "runId": "20261204T002240",
    "scheduledSlot": null,
-   "startedAt": "2026-12-03T23:46:46+08:00",
+   "startedAt": "2026-12-04T00:22:40+08:00",
    "status": "FAILED_VALIDATION",
    "trigger": "schedule"
   }
  ],
  "schemaVersion": 3,
- "updatedAt": "2026-12-03T23:47:07+08:00",
+ "updatedAt": "2026-12-04T00:22:57+08:00",
  "weekly": null
 }
