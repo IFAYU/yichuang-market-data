@@ -224,6 +224,13 @@ class Daily(unittest.TestCase):
         self.assertEqual(self.calls[-1][1], ("TWSE", "TPEX"))
         self.assertEqual(self.manifest()["updatePolicy"], "DAILY_TRADING_DAY")
 
+    def test_live_list_with_only_next_year_still_knows_this_year_from_the_archive(self):
+        from mitw.daily_runner import load_calendar
+        cal, _ = load_calendar([{"Name": "x", "Date": "1160101"}], None)
+        self.assertEqual(cal.status(date(2026, 12, 4), "TWSE"), "TRADING")
+        self.assertEqual(cal.status(date(2026, 12, 25), "TWSE"), "CLOSED")
+        self.assertEqual(cal.status(date(2025, 12, 31), "TWSE"), "UNKNOWN")  # a year in neither source is still UNKNOWN
+
     def test_an_unreadable_official_calendar_falls_back_to_the_published_one_then_to_unknown(self):
         self.run_at("2026-10-08T06:30:00", {"TWSE": "2026-10-07", "TPEX": "2026-10-07"})
         r = self.run_at("2026-10-09T21:00:00", {"TWSE": "2026-10-08", "TPEX": "2026-10-08"}, rows=None)  # no official list: the LKG's calendar still knows Friday is closed

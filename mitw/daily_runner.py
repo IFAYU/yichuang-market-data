@@ -36,11 +36,30 @@ def _iso(now: datetime) -> str:
     return now.isoformat(timespec="seconds")
 
 
+ARCHIVE_GLOB = "twse_holiday_archive_*.json"
+
+
+def merge_archived_years(rows: list, archive_dir: Optional[Path] = None) -> list:
+    """The TWSE list can switch to the next year only (observed 2026-12: it returned only ROC 116 while 2026 days were still being published).
+    Official rows kept in config/twse_holiday_archive_*.json (captured from the same endpoint) fill in the years the live list no longer carries.
+    A year present in the live list always wins; a year in neither stays UNKNOWN."""
+    from .trading_calendar import roc_to_date
+    live_years = {d.year for d in (roc_to_date(r.get("Date")) for r in rows) if d}
+    out = list(rows)
+    for f in sorted((archive_dir or MANUAL_CLOSURES.parent).glob(ARCHIVE_GLOB)):
+        for r in json.loads(f.read_text(encoding="utf-8-sig")):
+            d = roc_to_date(r.get("Date"))
+            if d and d.year not in live_years:
+                out.append(r)
+    return out
+
+
 def load_calendar(rows: Optional[list], previous: Optional[dict], manual_path: Path = MANUAL_CLOSURES, fetched_at: str = "") -> tuple:
     """Official holiday list (rows) + the explicit manual closures. If the official list could not be read, the calendar the Last Known Good published
     is used; if there is none either, the calendar is UNKNOWN (never 'everything trades'). Returns (calendar, source)."""
     manual = load_manual_closures(manual_path)
     if rows:
+        rows = merge_archived_years(rows)
         return from_twse_holiday_schedule(rows, fetched_at, manual=manual), "OFFICIAL_FETCHED"
     cal_json = (((previous or {}).get("publicationPolicy") or {}).get("calendar"))
     if cal_json:
