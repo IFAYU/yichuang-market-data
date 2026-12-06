@@ -1,44 +1,43 @@
 {
- "companyCount": 1991,
+ "companyCount": 1998,
  "decision": {
   "advanced": [
+   "TWSE",
    "TPEX"
   ],
-  "attempt": "MORNING_TWSE",
+  "attempt": "PRIMARY",
   "behind": [],
-  "carried": [
-   "TWSE"
-  ],
+  "carried": [],
   "fallbacks": [],
   "reason": "every owed market reached its own target date",
   "state": "SUCCESS",
-  "trigger": "schedule"
+  "trigger": "manual"
  },
  "files": {
   "industry-snapshots.json": {
-   "bytes": 461814,
-   "path": "releases/9d89b87db03f/industry-snapshots.json",
-   "sha256": "93f109478d6c1073ae7e2aa4aa611d81def25eefb8d9984f286216b69d4ab80e"
+   "bytes": 458531,
+   "path": "releases/ed094810ad56/industry-snapshots.json",
+   "sha256": "45c0c5555f8d3bd50b80130046a5a989a7f3f2a8e5cf7561882fe28fffe1c267"
   },
   "market-snapshot.json": {
-   "bytes": 3708749,
-   "path": "releases/9d89b87db03f/market-snapshot.json",
-   "sha256": "b8fcb00256788e2c944012b4a94b3fb6e6e5952b8343bf78d73294681dc47cc4"
+   "bytes": 3720383,
+   "path": "releases/ed094810ad56/market-snapshot.json",
+   "sha256": "27140c2e3ae11a7d6ff06839993ae519b0de3f34f71b1b47667edb597eb7f42a"
   }
  },
  "financialAsOf": {
-  "epsPeriod": "2026Q2",
+  "epsPeriod": "2026Q3",
   "eps_basis": "CUMULATIVE_YTD",
-  "monthlyRevenuePeriod": "2026-09"
+  "monthlyRevenuePeriod": "2026-10"
  },
  "freshnessAtPublish": {
   "TPEX": {
-   "expectedMarketDate": "2026-10-30",
+   "expectedMarketDate": "2026-12-04",
    "lagTradingDays": 0,
    "status": "FRESH"
   },
   "TWSE": {
-   "expectedMarketDate": "2026-10-29",
+   "expectedMarketDate": "2026-12-03",
    "lagTradingDays": 0,
    "status": "FRESH"
   }
@@ -61,17 +60,17 @@
     "ok": true
    },
    {
-    "detail": "marketAsOf={'TWSE': '2026-10-29', 'TPEX': '2026-10-30'}",
+    "detail": "marketAsOf={'TWSE': '2026-12-04', 'TPEX': '2026-12-04'}",
     "name": "market-date-present",
     "ok": true
    },
    {
-    "detail": "no market moves backwards (latest {'TPEX': '2026-10-29', 'TWSE': '2026-10-29'})",
+    "detail": "no market moves backwards (latest {'TPEX': '2026-11-27', 'TWSE': '2026-11-27'})",
     "name": "not-older-than-latest",
     "ok": true
    },
    {
-    "detail": "newer: ['TPEX']",
+    "detail": "newer: ['TWSE', 'TPEX']",
     "name": "a-market-advances",
     "ok": true
    },
@@ -89,11 +88,11 @@
   "exceptions": [],
   "passed": true
  },
- "generatedAt": "2026-10-31T02:32:22+08:00",
- "lastSuccessfulPublication": "2026-10-31T02:32:22+08:00",
+ "generatedAt": "2026-12-06T14:49:49+08:00",
+ "lastSuccessfulPublication": "2026-12-06T14:49:49+08:00",
  "marketAsOf": {
-  "TPEX": "2026-10-30",
-  "TWSE": "2026-10-29"
+  "TPEX": "2026-12-04",
+  "TWSE": "2026-12-04"
  },
  "markets": {
   "TPEX": {
@@ -102,24 +101,24 @@
    "carried": false,
    "evidenceLevel": "EMPIRICALLY_OBSERVED",
    "expectedBy": "21:00",
-   "expectedMarketDate": "2026-10-30",
-   "marketDate": "2026-10-30",
+   "expectedMarketDate": "2026-12-04",
+   "marketDate": "2026-12-04",
    "offsetDays": 0,
-   "previousPublishedMarketDate": "2026-10-29",
-   "rawPartition": "2026-10-31",
+   "previousPublishedMarketDate": "2026-11-27",
+   "rawPartition": "2026-12-06",
    "targetReached": true
   },
   "TWSE": {
    "aheadOfTarget": false,
    "availabilityBasis": "EMPIRICALLY_OBSERVED",
-   "carried": true,
+   "carried": false,
    "evidenceLevel": "EMPIRICALLY_OBSERVED",
    "expectedBy": "06:30",
-   "expectedMarketDate": "2026-10-29",
-   "marketDate": "2026-10-29",
+   "expectedMarketDate": "2026-12-04",
+   "marketDate": "2026-12-04",
    "offsetDays": 1,
-   "previousPublishedMarketDate": "2026-10-29",
-   "rawPartition": "2026-10-31",
+   "previousPublishedMarketDate": "2026-11-27",
+   "rawPartition": "2026-12-06",
    "targetReached": true
   }
  },
@@ -148,12 +147,31 @@
     "2026-09-28",
     "2026-10-09",
     "2026-10-26",
-    "2026-12-25"
+    "2026-12-25",
+    "2027-01-01",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-03-01",
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-30",
+    "2027-06-09",
+    "2027-09-15",
+    "2027-09-28",
+    "2027-10-11",
+    "2027-10-25",
+    "2027-12-24",
+    "2027-12-31"
    ],
    "coveredFrom": "2026-01-01",
-   "coveredTo": "2026-12-31",
+   "coveredTo": "2027-12-31",
    "extraClosures": [],
-   "fetchedAt": "2026-10-31T02:32:22+08:00",
+   "fetchedAt": "2026-12-06T14:49:49+08:00",
    "manualClosures": [],
    "source": "TWSE_OPENAPI_holidaySchedule"
   },
@@ -186,12 +204,12 @@
   "timezone": "Asia/Taipei",
   "windowClosesAt": "24:00"
  },
- "publishedAt": "2026-10-31T02:32:22+08:00",
- "release": "9d89b87db03f",
- "runDate": "2026-10-31",
+ "publishedAt": "2026-12-06T14:49:49+08:00",
+ "release": "ed094810ad56",
+ "runDate": "2026-12-06",
  "schemaVersion": "1.4.0",
- "sourceFetchedAt": "2026-10-31T02:32:30+08:00",
- "sourceHash": "9d89b87db03f304b9a50d1ddcd28853525b17c3b005337e310d131990173404f",
+ "sourceFetchedAt": "2026-12-06T14:50:03+08:00",
+ "sourceHash": "ed094810ad5674383c6caab1816735a9e092d3e35594d4f4a88a06756b99430c",
  "timezone": "Asia/Taipei",
  "updatePolicy": "DAILY_TRADING_DAY"
 }
