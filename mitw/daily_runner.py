@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import traceback
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -54,13 +54,33 @@ def merge_archived_years(rows: list, archive_dir: Optional[Path] = None) -> list
     return out
 
 
+def carry_published_years(cal: TradingCalendar, previous: Optional[dict]) -> TradingCalendar:
+    """Self-maintaining archive: the calendar the Last Known Good published already holds every year the official list carried at that time.
+    Years the live list no longer carries are taken from it (a live year always wins). Only whole years are carried, and only when the two
+    ranges touch, so coverage stays one contiguous span and a missing year stays UNKNOWN."""
+    pj = ((previous or {}).get("publicationPolicy") or {}).get("calendar")
+    if not pj or cal.covered_from is None:
+        return cal
+    prev = TradingCalendar.from_json(pj)
+    if prev.covered_from is None or prev.covered_to is None:
+        return cal
+    live_years = set(range(cal.covered_from.year, cal.covered_to.year + 1))
+    keep = {y for y in range(prev.covered_from.year, prev.covered_to.year + 1) if y not in live_years}
+    lo, hi = min(live_years | keep), max(live_years | keep)
+    if set(range(lo, hi + 1)) != live_years | keep:
+        return cal  # a gap would make a year in between look known: do not merge
+    closed = frozenset(cal.closed | {d for d in prev.closed if d.year in keep})
+    return TradingCalendar(closed, date(lo, 1, 1), date(hi, 12, 31), cal.manual, cal.source, cal.fetched_at)
+
+
 def load_calendar(rows: Optional[list], previous: Optional[dict], manual_path: Path = MANUAL_CLOSURES, fetched_at: str = "") -> tuple:
     """Official holiday list (rows) + the explicit manual closures. If the official list could not be read, the calendar the Last Known Good published
     is used; if there is none either, the calendar is UNKNOWN (never 'everything trades'). Returns (calendar, source)."""
     manual = load_manual_closures(manual_path)
     if rows:
         rows = merge_archived_years(rows)
-        return from_twse_holiday_schedule(rows, fetched_at, manual=manual), "OFFICIAL_FETCHED"
+        cal = from_twse_holiday_schedule(rows, fetched_at, manual=manual)
+        return carry_published_years(cal, previous), "OFFICIAL_FETCHED"
     cal_json = (((previous or {}).get("publicationPolicy") or {}).get("calendar"))
     if cal_json:
         base = TradingCalendar.from_json(cal_json)

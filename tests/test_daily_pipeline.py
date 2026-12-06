@@ -231,6 +231,19 @@ class Daily(unittest.TestCase):
         self.assertEqual(cal.status(date(2026, 12, 25), "TWSE"), "CLOSED")
         self.assertEqual(cal.status(date(2025, 12, 31), "TWSE"), "UNKNOWN")  # a year in neither source is still UNKNOWN
 
+    def test_published_calendar_years_are_carried_when_the_live_list_drops_them(self):
+        from mitw.daily_runner import load_calendar
+        prev_cal, _ = load_calendar([{"Name": "x", "Date": "1150101"}, {"Name": "x", "Date": "1160101"}], None)
+        previous = {"publicationPolicy": {"calendar": prev_cal.to_json()}}
+        import mitw.daily_runner as R
+        with mock.patch.object(R, "ARCHIVE_GLOB", "no-such-archive-*.json"):
+            cal, _ = load_calendar([{"Name": "y", "Date": "1170101"}], previous)  # live list now only 2028 (ROC 117)
+        self.assertEqual((cal.covered_from, cal.covered_to), (date(2026, 1, 1), date(2028, 12, 31)))
+        self.assertEqual(cal.status(date(2027, 1, 1), "TWSE"), "CLOSED")
+        with mock.patch.object(R, "ARCHIVE_GLOB", "no-such-archive-*.json"):
+            gap, _ = load_calendar([{"Name": "y", "Date": "1190101"}], previous)  # 2029 only: 2027-28 gap -> no merge
+        self.assertEqual(gap.status(date(2026, 12, 4), "TWSE"), "UNKNOWN")
+
     def test_an_unreadable_official_calendar_falls_back_to_the_published_one_then_to_unknown(self):
         self.run_at("2026-10-08T06:30:00", {"TWSE": "2026-10-07", "TPEX": "2026-10-07"})
         r = self.run_at("2026-10-09T21:00:00", {"TWSE": "2026-10-08", "TPEX": "2026-10-08"}, rows=None)  # no official list: the LKG's calendar still knows Friday is closed
