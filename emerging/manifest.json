@@ -2,20 +2,20 @@
  "companyCount": 380,
  "files": {
   "emerging-snapshot.json": {
-   "bytes": 209902,
-   "path": "releases/f72517b87d4b/emerging-snapshot.json",
-   "sha256": "f72517b87d4b455912239275233c8335f56d4596e2310af86738d7d95ec4262f"
+   "bytes": 209866,
+   "path": "releases/d6e34f8d9617/emerging-snapshot.json",
+   "sha256": "d6e34f8d961744863e1d9390da7ae6a822238c1a7962a3ce2db147050e67b644"
   }
  },
  "financialAsOf": {
   "bvpsPeriod": "2026Q3",
   "epsPeriod": "2026Q3"
  },
- "generatedAt": "2026-12-09T07:53:29+08:00",
+ "generatedAt": "2026-12-10T11:52:51+08:00",
  "kind": "emerging-manifest",
- "lastSuccessfulPublication": "2026-12-09T07:53:29+08:00",
+ "lastSuccessfulPublication": "2026-12-10T11:52:51+08:00",
  "marketAsOf": {
-  "EMERGING": "2026-12-08"
+  "EMERGING": "2026-12-09"
  },
  "publicationPolicy": {
   "attempts": [
@@ -48,7 +48,7 @@
    "coveredFrom": "2027-01-01",
    "coveredTo": "2027-12-31",
    "extraClosures": [],
-   "fetchedAt": "2026-12-09T07:53:29+08:00",
+   "fetchedAt": "2026-12-10T11:52:51+08:00",
    "manualClosures": [],
    "source": "TWSE_OPENAPI_holidaySchedule"
   },
@@ -73,9 +73,9 @@
   "timezone": "Asia/Taipei",
   "windowClosesAt": "24:00"
  },
- "publishedAt": "2026-12-09T07:53:29+08:00",
- "release": "f72517b87d4b",
+ "publishedAt": "2026-12-10T11:52:51+08:00",
+ "release": "d6e34f8d9617",
  "schemaVersion": "1.0.0",
- "sourceHash": "f72517b87d4b455912239275233c8335f56d4596e2310af86738d7d95ec4262f",
+ "sourceHash": "d6e34f8d961744863e1d9390da7ae6a822238c1a7962a3ce2db147050e67b644",
  "updatePolicy": "DAILY_TRADING_DAY"
 }
