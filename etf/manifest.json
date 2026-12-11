@@ -1,5 +1,5 @@
 {
- "contentSha256": "df9fc8cf07a0e62cd6c46026194176dd73a6870f6b1e3516670dc4e3d150fec0",
+ "contentSha256": "07808007b6aa289ae2a730f2fb8bc33fcf68ce6c044ad3af2809da56cc5a8979",
  "counts": {
   "funds": 288,
   "notSupported": 195,
@@ -9,23 +9,23 @@
  },
  "files": {
   "etf-history.json": {
-   "bytes": 2057180,
-   "path": "etf/releases/b0ab0bacd5ad/etf-history.json",
-   "sha256": "b8af808f17df1a3cae025f1e581db3000ab79421353778b4d3671fe01839a95f"
+   "bytes": 2060765,
+   "path": "etf/releases/8d8aa2b0f553/etf-history.json",
+   "sha256": "fa62182389853ef9ed325b53629369d1bea7323944a1b6a6ac0e3f687e7b3d4d"
   },
   "etf-quotes.json": {
-   "bytes": 150292,
-   "path": "etf/releases/b0ab0bacd5ad/etf-quotes.json",
-   "sha256": "68343c749d062e7937ae44e7233a49c4eaff57ede9ff11b6d003fac796de9eb7"
+   "bytes": 150301,
+   "path": "etf/releases/8d8aa2b0f553/etf-quotes.json",
+   "sha256": "8fedba2f08c81d4152e7c63c03d7506c1cfcf266f11ca9aa5dcdcc2ad5bda1bd"
   }
  },
- "generatedAt": "2026-12-10T19:30:40+08:00",
+ "generatedAt": "2026-12-11T20:16:05+08:00",
  "hashSemantics": "CONTENT_CONSISTENCY_ONLY: proves the bytes equal what the publisher wrote; the publisher computes it, so it is not an independent source authentication",
  "kind": "TW_LISTED_ETF_CLOSING_QUOTES",
- "priceDate": "2026-12-09",
- "publishedAt": "2026-12-10T19:30:40+08:00",
- "release": "b0ab0bacd5ad",
- "retrievedAt": "2026-12-10T19:30:40+08:00",
+ "priceDate": "2026-12-10",
+ "publishedAt": "2026-12-11T20:16:05+08:00",
+ "release": "8d8aa2b0f553",
+ "retrievedAt": "2026-12-11T20:16:05+08:00",
  "schemaVersion": "1.0.0",
  "sourceId": "TWSE_OPENAPI_STOCK_DAY_ALL"
 }
