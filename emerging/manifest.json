@@ -2,20 +2,20 @@
  "companyCount": 379,
  "files": {
   "emerging-snapshot.json": {
-   "bytes": 209568,
-   "path": "releases/08752aac7eab/emerging-snapshot.json",
-   "sha256": "08752aac7eabfc12545ece169a5714d2d1e69709e848d0e62d88f02cab888904"
+   "bytes": 209731,
+   "path": "releases/0d6799e98925/emerging-snapshot.json",
+   "sha256": "0d6799e9892590053fcfef416a2681ad86adae8bd0836a149e325fc3ab22f0e9"
   }
  },
  "financialAsOf": {
   "bvpsPeriod": "2026Q3",
   "epsPeriod": "2026Q3"
  },
- "generatedAt": "2026-12-15T19:50:37+08:00",
+ "generatedAt": "2026-12-17T05:29:09+08:00",
  "kind": "emerging-manifest",
- "lastSuccessfulPublication": "2026-12-15T19:50:37+08:00",
+ "lastSuccessfulPublication": "2026-12-17T05:29:09+08:00",
  "marketAsOf": {
-  "EMERGING": "2026-12-15"
+  "EMERGING": "2026-12-16"
  },
  "publicationPolicy": {
   "attempts": [
@@ -25,6 +25,24 @@
   ],
   "calendar": {
    "closedDates": [
+    "2026-01-01",
+    "2026-02-12",
+    "2026-02-13",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-02-19",
+    "2026-02-20",
+    "2026-02-27",
+    "2026-04-03",
+    "2026-04-06",
+    "2026-05-01",
+    "2026-06-19",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-10-09",
+    "2026-10-26",
+    "2026-12-25",
     "2027-01-01",
     "2027-02-02",
     "2027-02-03",
@@ -45,10 +63,10 @@
     "2027-12-24",
     "2027-12-31"
    ],
-   "coveredFrom": "2027-01-01",
+   "coveredFrom": "2026-01-01",
    "coveredTo": "2027-12-31",
    "extraClosures": [],
-   "fetchedAt": "2026-12-15T19:50:37+08:00",
+   "fetchedAt": "2026-12-17T05:29:09+08:00",
    "manualClosures": [],
    "source": "TWSE_OPENAPI_holidaySchedule"
   },
@@ -73,9 +91,9 @@
   "timezone": "Asia/Taipei",
   "windowClosesAt": "24:00"
  },
- "publishedAt": "2026-12-15T19:50:37+08:00",
- "release": "08752aac7eab",
+ "publishedAt": "2026-12-17T05:29:09+08:00",
+ "release": "0d6799e98925",
  "schemaVersion": "1.0.0",
- "sourceHash": "08752aac7eabfc12545ece169a5714d2d1e69709e848d0e62d88f02cab888904",
+ "sourceHash": "0d6799e9892590053fcfef416a2681ad86adae8bd0836a149e325fc3ab22f0e9",
  "updatePolicy": "DAILY_TRADING_DAY"
 }
