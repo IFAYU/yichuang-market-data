@@ -226,6 +226,24 @@ class DailyObservabilityAndRetention(unittest.TestCase):
         code, out = go(True)
         self.assertEqual((out["decision"], out["manifestUpdated"]), ("FAILED_VALIDATION", False))   # moved backward
 
+    def test_a_live_holiday_list_that_dropped_this_year_does_not_query_a_source_that_owes_nothing(self):
+        # 2026-12-16 14:18: the live TWSE list carried only ROC 116, and the quotes were already on D while the market aggregate was still on D-1.
+        # Nothing is owed before 21:00, so the archived 2026 rows must say so and no request is made (was: MARKET_DATE_MALFORMED).
+        import io
+        from contextlib import redirect_stdout
+        t = Path(tempfile.mkdtemp(prefix="mitw_cal_"))
+        (t / "api").mkdir()
+        write_api(t / "api", [q("1000", "1151216")], highlight_date="1151215")
+        (t / "calendar.json").write_text(json.dumps([{"Date": "1160101", "Name": "中華民國開國紀念日"}], ensure_ascii=False), encoding="utf-8")
+        (t / "cur.json").write_text(json.dumps({"release": "aaaaaaaaaaaa", "sourceHash": "a" * 64, "marketAsOf": {"EMERGING": "2026-12-15"}}), encoding="utf-8")
+        args = type("A", (), dict(api=str(t / "api"), out=str(t / "out"), fetch=False, calendar=str(t / "calendar.json"), current_manifest=str(t / "cur.json"),
+                                  now="2026-12-16T14:18:00+08:00", trigger="schedule", republish=False))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = B.run_daily(args)
+        out = json.loads(buf.getvalue().strip().splitlines()[-1])
+        self.assertEqual((code, out["decision"], out.get("requests"), out["expectedMarketDate"]), (0, "NOOP_ALREADY_PUBLISHED", 0, "2026-12-15"), out)
+
     def test_R_an_unchanged_emerging_market_writes_nothing_at_all(self):
         code, out, t = self.run_daily_out("2026-10-08T22:10:00+08:00", [q("1000")], {**self.LKG, "marketAsOf": {"EMERGING": "2026-10-08"}})
         self.assertEqual((out["decision"], out["requests"], out["manifestUpdated"]), ("NOOP_ALREADY_PUBLISHED", 0, False))

@@ -219,11 +219,12 @@ def run_daily(a) -> int:
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from mitw import daily as D
-    from mitw.trading_calendar import from_twse_holiday_schedule
+    from mitw.daily_runner import load_calendar
 
     now = D.to_taipei(datetime.fromisoformat(a.now) if a.now else datetime.now(TAIPEI))
-    cal = from_twse_holiday_schedule(json.loads(Path(a.calendar).read_text(encoding="utf-8-sig")), now.isoformat(timespec="seconds"))
     cur = json.loads(Path(a.current_manifest).read_text(encoding="utf-8")) if a.current_manifest and Path(a.current_manifest).exists() else None
+    # the same calendar rules as the TWSE / TPEx publication: the live list can drop the current year (archive + last published calendar fill it)
+    cal, _ = load_calendar(json.loads(Path(a.calendar).read_text(encoding="utf-8-sig")), cur, fetched_at=now.isoformat(timespec="seconds"))
     published = {"EMERGING": D.parse_market_date(((cur or {}).get("marketAsOf") or {}).get("EMERGING"))}
     final = D.is_final_attempt(now, a.trigger)
     av = D.AVAILABILITY["EMERGING"]
