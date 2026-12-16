@@ -86,3 +86,47 @@ jobs:
             python -m mitw.cli push-paths --repo out --branch data --path emerging/manifest.json $GUARD --message "publish emerging $REL" || exit 7
           fi
           case "$(python -c "import json;print(json.loads(open('decision.json').read().strip().splitlines()[-1])['decision'])")" in FAILED_*) exit 1;; esac
+      - name: 檢查內容與日期
+        id: verify
+        if: success()
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib, json, sys
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone(timedelta(hours=8)))
+          m = json.load(open("out/emerging/manifest.json", encoding="utf-8"))
+          closed = set(m["publicationPolicy"]["calendar"]["closedDates"])
+          d = now.date() if now.hour >= 21 else now.date() - timedelta(days=1)
+          while d.weekday() > 4 or str(d) in closed:
+              d -= timedelta(days=1)
+          bad, wait = [], False
+          if m["marketAsOf"]["EMERGING"] != str(d):
+              if 21 <= now.hour < 23:
+                  wait = True
+              else:
+                  bad.append(f"資料日 {m['marketAsOf']['EMERGING']}，應為 {d}")
+          if m.get("companyCount", 0) < 300:
+              bad.append("公司數過低")
+          for f in m["files"].values():
+              data = open("out/emerging/" + f["path"], "rb").read()
+              if hashlib.sha256(data).hexdigest() != f["sha256"]:
+                  bad.append("檔案雜湊不符")
+          for b in bad:
+              print("異常:", b, file=sys.stderr)
+          print("verdict=" + ("fail" if bad else "skip" if wait else "ok"))
+          PY
+      - name: Healthchecks 回報
+        if: always()
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+          HC_CHECK: CLOUD emerging data
+          JOB: ${{ job.status }}
+          VERDICT: ${{ steps.verify.outputs.verdict }}
+        run: |
+          if [ "$JOB" != "success" ] || [ "$VERDICT" = "fail" ]; then P=fail; S=/fail
+          elif [ "$VERDICT" = "ok" ]; then P=success; S=
+          else P=none; fi
+          if [ "${HC_SIMULATE:-false}" = "true" ]; then echo "模擬：監控項=$HC_CHECK 路徑=$P（不送出）"; exit 0; fi
+          if [ "$P" = "none" ]; then echo "監控項=$HC_CHECK 未到期限，不回報"; exit 0; fi
+          if [ -z "$HC_PING_URL" ]; then echo "監控項=$HC_CHECK 路徑=$P，未設定 HC_PING_URL，略過"; exit 0; fi
+          curl -fsS -m 10 --retry 3 -o /dev/null "${HC_PING_URL}${S}" 2>/dev/null || echo "::warning::監控項=$HC_CHECK 回報失敗"
