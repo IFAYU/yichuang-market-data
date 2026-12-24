@@ -1,21 +1,21 @@
 {
- "companyCount": 375,
+ "companyCount": 376,
  "files": {
   "emerging-snapshot.json": {
-   "bytes": 207240,
-   "path": "releases/6ae9e744b3dc/emerging-snapshot.json",
-   "sha256": "6ae9e744b3dcd67a3fb7afab4ada491737ee139d962b99b3dd8f19a6341f877c"
+   "bytes": 207755,
+   "path": "releases/ff18aa0878e3/emerging-snapshot.json",
+   "sha256": "ff18aa0878e3a7d2b5179e33fc21de43e9d9d8769d09365883e89f7e8a9e0e50"
   }
  },
  "financialAsOf": {
   "bvpsPeriod": "2026Q3",
   "epsPeriod": "2026Q3"
  },
- "generatedAt": "2026-12-24T03:26:25+08:00",
+ "generatedAt": "2026-12-25T03:21:48+08:00",
  "kind": "emerging-manifest",
- "lastSuccessfulPublication": "2026-12-24T03:26:25+08:00",
+ "lastSuccessfulPublication": "2026-12-25T03:21:48+08:00",
  "marketAsOf": {
-  "EMERGING": "2026-12-23"
+  "EMERGING": "2026-12-24"
  },
  "publicationPolicy": {
   "attempts": [
@@ -66,7 +66,7 @@
    "coveredFrom": "2026-01-01",
    "coveredTo": "2027-12-31",
    "extraClosures": [],
-   "fetchedAt": "2026-12-24T03:26:25+08:00",
+   "fetchedAt": "2026-12-25T03:21:48+08:00",
    "manualClosures": [],
    "source": "TWSE_OPENAPI_holidaySchedule"
   },
@@ -91,9 +91,9 @@
   "timezone": "Asia/Taipei",
   "windowClosesAt": "24:00"
  },
- "publishedAt": "2026-12-24T03:26:25+08:00",
- "release": "6ae9e744b3dc",
+ "publishedAt": "2026-12-25T03:21:48+08:00",
+ "release": "ff18aa0878e3",
  "schemaVersion": "1.0.0",
- "sourceHash": "6ae9e744b3dcd67a3fb7afab4ada491737ee139d962b99b3dd8f19a6341f877c",
+ "sourceHash": "ff18aa0878e3a7d2b5179e33fc21de43e9d9d8769d09365883e89f7e8a9e0e50",
  "updatePolicy": "DAILY_TRADING_DAY"
 }
