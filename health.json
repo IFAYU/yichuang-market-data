@@ -1,164 +1,8 @@
 {
  "consecutiveFailures": 0,
- "daily": {
-  "attempts": {
-   "TPEX": [
-    "21:00",
-    "22:00",
-    "23:00"
-   ],
-   "TWSE": [
-    "06:30"
-   ]
-  },
-  "freshnessWhenWritten": {
-   "TPEX": {
-    "expectedMarketDate": "2026-12-24",
-    "lagTradingDays": 0,
-    "reason": null,
-    "status": "FRESH",
-    "updatePending": false
-   },
-   "TWSE": {
-    "expectedMarketDate": "2026-12-23",
-    "lagTradingDays": 0,
-    "reason": null,
-    "status": "FRESH",
-    "updatePending": false
-   }
-  },
-  "lastDecision": {
-   "attemptType": "MORNING_TWSE",
-   "businessTimeTaipei": "2026-12-25T10:42:09+08:00",
-   "companyCount": 2004,
-   "decision": "SUCCESS",
-   "lastKnownGoodPreserved": true,
-   "lastKnownGoodRelease": "e57c10b58bdc",
-   "manifestUpdated": true,
-   "markets": {
-    "TPEX": {
-     "actualSourceMarketDate": "2026-12-24",
-     "availabilityBasis": "EMPIRICALLY_OBSERVED",
-     "carried": true,
-     "carryFallbackFetched": false,
-     "evidenceLevel": "EMPIRICALLY_OBSERVED",
-     "expectedMarketDate": "2026-12-24",
-     "previousPublishedMarketDate": "2026-12-24",
-     "queried": false
-    },
-    "TWSE": {
-     "actualSourceMarketDate": "2026-12-24",
-     "availabilityBasis": "EMPIRICALLY_OBSERVED",
-     "carried": false,
-     "carryFallbackFetched": false,
-     "evidenceLevel": "EMPIRICALLY_OBSERVED",
-     "expectedMarketDate": "2026-12-24",
-     "previousPublishedMarketDate": "2026-12-23",
-     "queried": true
-    }
-   },
-   "publicVerification": "VERIFIED_PUBLIC_READBACK",
-   "reason": "every owed market reached its own target date",
-   "releaseId": "c8210ac524d2",
-   "sourceCounts": {
-    "requests": 4,
-    "reusedOrCarriedFiles": 15,
-    "rows": {
-     "tpex.companies": 903,
-     "tpex.form_basi": 1,
-     "tpex.form_bd": 7,
-     "tpex.form_fh": 1,
-     "tpex.form_ins": 1,
-     "tpex.industry_eps": 903,
-     "tpex.monthly_revenue": 900,
-     "tpex.prices": 13776,
-     "tpex.ratios": 899,
-     "twse.companies": 1101,
-     "twse.form_basi": 10,
-     "twse.form_bd": 3,
-     "twse.form_fh": 13,
-     "twse.form_ins": 5,
-     "twse.industry_eps": 1092,
-     "twse.monthly_revenue": 1090,
-     "twse.prices": 1406,
-     "twse.ratios": 1091,
-     "twse.swagger": 0
-    }
-   },
-   "sourceHash": "c8210ac524d23f2f9a7138131bce01d0fe5eb22450082573edd7fe7e09a1f838",
-   "trigger": "schedule"
-  },
-  "lastSuccessfulPublication": "2026-12-25T10:42:09+08:00",
-  "marketAsOf": {
-   "TPEX": "2026-12-24",
-   "TWSE": "2026-12-24"
-  },
-  "timezone": "Asia/Taipei",
-  "updatePolicy": "DAILY_TRADING_DAY"
- },
  "lastFailure": null,
  "lastSuccess": {
-  "daily": {
-   "attemptType": "MORNING_TWSE",
-   "businessTimeTaipei": "2026-12-25T10:42:09+08:00",
-   "companyCount": 2004,
-   "decision": "SUCCESS",
-   "lastKnownGoodPreserved": true,
-   "lastKnownGoodRelease": "e57c10b58bdc",
-   "manifestUpdated": true,
-   "markets": {
-    "TPEX": {
-     "actualSourceMarketDate": "2026-12-24",
-     "availabilityBasis": "EMPIRICALLY_OBSERVED",
-     "carried": true,
-     "carryFallbackFetched": false,
-     "evidenceLevel": "EMPIRICALLY_OBSERVED",
-     "expectedMarketDate": "2026-12-24",
-     "previousPublishedMarketDate": "2026-12-24",
-     "queried": false
-    },
-    "TWSE": {
-     "actualSourceMarketDate": "2026-12-24",
-     "availabilityBasis": "EMPIRICALLY_OBSERVED",
-     "carried": false,
-     "carryFallbackFetched": false,
-     "evidenceLevel": "EMPIRICALLY_OBSERVED",
-     "expectedMarketDate": "2026-12-24",
-     "previousPublishedMarketDate": "2026-12-23",
-     "queried": true
-    }
-   },
-   "publicVerification": "VERIFIED_PUBLIC_READBACK",
-   "reason": "every owed market reached its own target date",
-   "releaseId": "c8210ac524d2",
-   "sourceCounts": {
-    "requests": 4,
-    "reusedOrCarriedFiles": 15,
-    "rows": {
-     "tpex.companies": 903,
-     "tpex.form_basi": 1,
-     "tpex.form_bd": 7,
-     "tpex.form_fh": 1,
-     "tpex.form_ins": 1,
-     "tpex.industry_eps": 903,
-     "tpex.monthly_revenue": 900,
-     "tpex.prices": 13776,
-     "tpex.ratios": 899,
-     "twse.companies": 1101,
-     "twse.form_basi": 10,
-     "twse.form_bd": 3,
-     "twse.form_fh": 13,
-     "twse.form_ins": 5,
-     "twse.industry_eps": 1092,
-     "twse.monthly_revenue": 1090,
-     "twse.prices": 1406,
-     "twse.ratios": 1091,
-     "twse.swagger": 0
-    }
-   },
-   "sourceHash": "c8210ac524d23f2f9a7138131bce01d0fe5eb22450082573edd7fe7e09a1f838",
-   "trigger": "schedule"
-  },
+  "daily": null,
   "expectedLatestTradeDate": "2026-12-24",
   "failureReason": null,
   "finishedAt": "2026-12-25T10:42:20+08:00",
@@ -178,34 +22,14 @@
   "trigger": "schedule"
  },
  "latestOutcome": {
-  "publishReasonCode": "NEW_RELEASE",
-  "publishStatus": "PUBLISHED",
-  "runId": "20261225T104209",
-  "startedAt": "2026-12-25T10:42:09+08:00",
-  "status": "SUCCESS"
+  "publishReasonCode": "NO_NEW_TRADING_DAY",
+  "publishStatus": "NO_UPDATE",
+  "runId": "20261227T161535",
+  "startedAt": "2026-12-27T16:15:35+08:00",
+  "status": "NOOP"
  },
  "retained": 30,
  "runs": [
-  {
-   "daily": null,
-   "expectedLatestTradeDate": "2026-12-04",
-   "failureReason": null,
-   "finishedAt": "2026-12-06T17:56:21+08:00",
-   "marketDates": {
-    "TPEX": "2026-12-04",
-    "TWSE": "2026-12-04"
-   },
-   "publication": "WEEK_ALREADY_PUBLISHED",
-   "publishReasonCode": "ALREADY_PUBLISHED",
-   "publishStatus": "NO_UPDATE",
-   "release": "ed094810ad56",
-   "requests": 0,
-   "runId": "20261206T175621",
-   "scheduledSlot": "2026-12-06T10:00:00+08:00",
-   "startedAt": "2026-12-06T17:56:21+08:00",
-   "status": "NOOP",
-   "trigger": "schedule"
-  },
   {
    "daily": null,
    "expectedLatestTradeDate": "2026-12-04",
@@ -767,67 +591,7 @@
    "trigger": "schedule"
   },
   {
-   "daily": {
-    "attemptType": "MORNING_TWSE",
-    "businessTimeTaipei": "2026-12-25T10:42:09+08:00",
-    "companyCount": 2004,
-    "decision": "SUCCESS",
-    "lastKnownGoodPreserved": true,
-    "lastKnownGoodRelease": "e57c10b58bdc",
-    "manifestUpdated": true,
-    "markets": {
-     "TPEX": {
-      "actualSourceMarketDate": "2026-12-24",
-      "availabilityBasis": "EMPIRICALLY_OBSERVED",
-      "carried": true,
-      "carryFallbackFetched": false,
-      "evidenceLevel": "EMPIRICALLY_OBSERVED",
-      "expectedMarketDate": "2026-12-24",
-      "previousPublishedMarketDate": "2026-12-24",
-      "queried": false
-     },
-     "TWSE": {
-      "actualSourceMarketDate": "2026-12-24",
-      "availabilityBasis": "EMPIRICALLY_OBSERVED",
-      "carried": false,
-      "carryFallbackFetched": false,
-      "evidenceLevel": "EMPIRICALLY_OBSERVED",
-      "expectedMarketDate": "2026-12-24",
-      "previousPublishedMarketDate": "2026-12-23",
-      "queried": true
-     }
-    },
-    "publicVerification": "VERIFIED_PUBLIC_READBACK",
-    "reason": "every owed market reached its own target date",
-    "releaseId": "c8210ac524d2",
-    "sourceCounts": {
-     "requests": 4,
-     "reusedOrCarriedFiles": 15,
-     "rows": {
-      "tpex.companies": 903,
-      "tpex.form_basi": 1,
-      "tpex.form_bd": 7,
-      "tpex.form_fh": 1,
-      "tpex.form_ins": 1,
-      "tpex.industry_eps": 903,
-      "tpex.monthly_revenue": 900,
-      "tpex.prices": 13776,
-      "tpex.ratios": 899,
-      "twse.companies": 1101,
-      "twse.form_basi": 10,
-      "twse.form_bd": 3,
-      "twse.form_fh": 13,
-      "twse.form_ins": 5,
-      "twse.industry_eps": 1092,
-      "twse.monthly_revenue": 1090,
-      "twse.prices": 1406,
-      "twse.ratios": 1091,
-      "twse.swagger": 0
-     }
-    },
-    "sourceHash": "c8210ac524d23f2f9a7138131bce01d0fe5eb22450082573edd7fe7e09a1f838",
-    "trigger": "schedule"
-   },
+   "daily": null,
    "expectedLatestTradeDate": "2026-12-24",
    "failureReason": null,
    "finishedAt": "2026-12-25T10:42:20+08:00",
@@ -845,9 +609,68 @@
    "startedAt": "2026-12-25T10:42:09+08:00",
    "status": "SUCCESS",
    "trigger": "schedule"
+  },
+  {
+   "daily": null,
+   "expectedLatestTradeDate": "2026-12-24",
+   "failureReason": null,
+   "finishedAt": "2026-12-27T16:16:45+08:00",
+   "marketDates": {
+    "TPEX": "2026-12-24",
+    "TWSE": "2026-12-24"
+   },
+   "publication": "NO_NEW_TRADING_DAY",
+   "publishReasonCode": "NO_NEW_TRADING_DAY",
+   "publishStatus": "NO_UPDATE",
+   "release": "c8210ac524d2",
+   "requests": 20,
+   "runId": "20261227T161535",
+   "scheduledSlot": "2026-12-27T10:00:00+08:00",
+   "startedAt": "2026-12-27T16:15:35+08:00",
+   "status": "NOOP",
+   "trigger": "schedule"
   }
  ],
- "schemaVersion": 3,
- "updatedAt": "2026-12-25T10:43:04+08:00",
- "weekly": null
+ "schemaVersion": 2,
+ "updatedAt": "2026-12-27T16:16:45+08:00",
+ "weekly": {
+  "freshnessWhenWritten": "UNKNOWN",
+  "lastFailureReason": null,
+  "lastScheduledRun": {
+   "daily": null,
+   "expectedLatestTradeDate": "2026-12-24",
+   "failureReason": null,
+   "finishedAt": "2026-12-27T16:16:45+08:00",
+   "marketDates": {
+    "TPEX": "2026-12-24",
+    "TWSE": "2026-12-24"
+   },
+   "publication": "NO_NEW_TRADING_DAY",
+   "publishReasonCode": "NO_NEW_TRADING_DAY",
+   "publishStatus": "NO_UPDATE",
+   "release": "c8210ac524d2",
+   "requests": 20,
+   "runId": "20261227T161535",
+   "scheduledSlot": "2026-12-27T10:00:00+08:00",
+   "startedAt": "2026-12-27T16:15:35+08:00",
+   "status": "NOOP",
+   "trigger": "schedule"
+  },
+  "lastSuccessfulPublication": "2026-12-25T10:42:09+08:00",
+  "marketAsOf": {
+   "TPEX": "2026-12-24",
+   "TWSE": "2026-12-24"
+  },
+  "missedWeeklyUpdates": null,
+  "nextScheduledPublication": "2027-01-03T10:00:00+08:00",
+  "retryTimes": [
+   "10:00",
+   "14:00",
+   "20:00"
+  ],
+  "scheduledTime": "10:00",
+  "scheduledWeekday": "SUNDAY",
+  "timezone": "Asia/Taipei",
+  "updatePolicy": "WEEKLY"
+ }
 }
