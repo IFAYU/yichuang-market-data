@@ -2,12 +2,12 @@
  "companyCount": 2008,
  "decision": {
   "advanced": [
-   "TWSE"
+   "TPEX"
   ],
   "attempt": "MORNING_TWSE",
   "behind": [],
   "carried": [
-   "TPEX"
+   "TWSE"
   ],
   "fallbacks": [],
   "reason": "every owed market reached its own target date",
@@ -16,14 +16,14 @@
  },
  "files": {
   "industry-snapshots.json": {
-   "bytes": 466170,
-   "path": "releases/d3989234149b/industry-snapshots.json",
-   "sha256": "8dedd256b99be5bb82ad12701a59a8918b5aa80a2f6a107eeafc05adf066dc64"
+   "bytes": 466410,
+   "path": "releases/4d6240104e1f/industry-snapshots.json",
+   "sha256": "cb8e93a0cafe5ef92a8d325a1ffa1ced9c54e0f7277eba87cca6990ad0de10b5"
   },
   "market-snapshot.json": {
-   "bytes": 3740372,
-   "path": "releases/d3989234149b/market-snapshot.json",
-   "sha256": "fe5f877255b86fe219bb82221f177d1775a0fab33969fc57bc9ec1631d0c3213"
+   "bytes": 3739823,
+   "path": "releases/4d6240104e1f/market-snapshot.json",
+   "sha256": "0ca86987818c4c764c3bd4d39b2630da176ce2588d937f82065bfa76ae9a66a7"
   }
  },
  "financialAsOf": {
@@ -33,12 +33,12 @@
  },
  "freshnessAtPublish": {
   "TPEX": {
-   "expectedMarketDate": "2026-12-30",
+   "expectedMarketDate": "2026-12-31",
    "lagTradingDays": 0,
    "status": "FRESH"
   },
   "TWSE": {
-   "expectedMarketDate": "2026-12-29",
+   "expectedMarketDate": "2026-12-30",
    "lagTradingDays": 0,
    "status": "FRESH"
   }
@@ -61,17 +61,17 @@
     "ok": true
    },
    {
-    "detail": "marketAsOf={'TWSE': '2026-12-30', 'TPEX': '2026-12-30'}",
+    "detail": "marketAsOf={'TWSE': '2026-12-30', 'TPEX': '2026-12-31'}",
     "name": "market-date-present",
     "ok": true
    },
    {
-    "detail": "no market moves backwards (latest {'TPEX': '2026-12-30', 'TWSE': '2026-12-29'})",
+    "detail": "no market moves backwards (latest {'TPEX': '2026-12-30', 'TWSE': '2026-12-30'})",
     "name": "not-older-than-latest",
     "ok": true
    },
    {
-    "detail": "newer: ['TWSE']",
+    "detail": "newer: ['TPEX']",
     "name": "a-market-advances",
     "ok": true
    },
@@ -89,37 +89,37 @@
   "exceptions": [],
   "passed": true
  },
- "generatedAt": "2026-12-31T10:55:09+08:00",
- "lastSuccessfulPublication": "2026-12-31T10:55:09+08:00",
+ "generatedAt": "2027-01-01T04:29:00+08:00",
+ "lastSuccessfulPublication": "2027-01-01T04:29:00+08:00",
  "marketAsOf": {
-  "TPEX": "2026-12-30",
+  "TPEX": "2026-12-31",
   "TWSE": "2026-12-30"
  },
  "markets": {
   "TPEX": {
    "aheadOfTarget": false,
    "availabilityBasis": "EMPIRICALLY_OBSERVED",
-   "carried": true,
+   "carried": false,
    "evidenceLevel": "EMPIRICALLY_OBSERVED",
    "expectedBy": "21:00",
-   "expectedMarketDate": "2026-12-30",
-   "marketDate": "2026-12-30",
+   "expectedMarketDate": "2026-12-31",
+   "marketDate": "2026-12-31",
    "offsetDays": 0,
    "previousPublishedMarketDate": "2026-12-30",
-   "rawPartition": "2026-12-31.2",
+   "rawPartition": "2027-01-01",
    "targetReached": true
   },
   "TWSE": {
    "aheadOfTarget": false,
    "availabilityBasis": "EMPIRICALLY_OBSERVED",
-   "carried": false,
+   "carried": true,
    "evidenceLevel": "EMPIRICALLY_OBSERVED",
    "expectedBy": "06:30",
    "expectedMarketDate": "2026-12-30",
    "marketDate": "2026-12-30",
    "offsetDays": 1,
-   "previousPublishedMarketDate": "2026-12-29",
-   "rawPartition": "2026-12-31.2",
+   "previousPublishedMarketDate": "2026-12-30",
+   "rawPartition": "2027-01-01",
    "targetReached": true
   }
  },
@@ -172,7 +172,7 @@
    "coveredFrom": "2026-01-01",
    "coveredTo": "2027-12-31",
    "extraClosures": [],
-   "fetchedAt": "2026-12-31T10:55:09+08:00",
+   "fetchedAt": "2027-01-01T04:29:00+08:00",
    "manualClosures": [],
    "source": "TWSE_OPENAPI_holidaySchedule"
   },
@@ -205,12 +205,12 @@
   "timezone": "Asia/Taipei",
   "windowClosesAt": "24:00"
  },
- "publishedAt": "2026-12-31T10:55:09+08:00",
- "release": "d3989234149b",
- "runDate": "2026-12-31.2",
+ "publishedAt": "2027-01-01T04:29:00+08:00",
+ "release": "4d6240104e1f",
+ "runDate": "2027-01-01",
  "schemaVersion": "1.4.0",
- "sourceFetchedAt": "2026-12-31T10:55:15+08:00",
- "sourceHash": "d3989234149bfc66e2bee4ebc463752f0ce58d4b723700d7a108109ec66ece11",
+ "sourceFetchedAt": "2027-01-01T04:29:20+08:00",
+ "sourceHash": "4d6240104e1fc955e08297650fec77762f594cac924814d5cb53415653cd604a",
  "timezone": "Asia/Taipei",
  "updatePolicy": "DAILY_TRADING_DAY"
 }
